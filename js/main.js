@@ -262,7 +262,30 @@
     $$('[data-set-mode][aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setMode === mode)));
   }
 
+  /* Hero photo per mode. More than one photo crossfades every 5s. */
+  let slideTimer = 0;
+  function renderPortrait() {
+    const box = $('#portrait-media');
+    if (!box) return;
+    clearInterval(slideTimer);
+    const list = S.modes[mode].portraits || [];
+    box.innerHTML = list.map((p, i) => `<img class="${i === 0 ? 'on' : ''}" src="${esc(p.src)}" alt="${esc(p.alt)}" width="1040" height="1300" ${i ? 'loading="lazy"' : ''} onload="this.classList.add('ok')" onerror="this.remove()" />`).join('');
+    if (list.length > 1 && !reduceMotion.matches) {
+      let i = 0;
+      slideTimer = setInterval(() => {
+        const imgs = $$('img', box);
+        if (imgs.length < 2) return clearInterval(slideTimer);
+        imgs[i % imgs.length].classList.remove('on');
+        i = (i + 1) % imgs.length;
+        imgs[i].classList.add('on');
+      }, 5000);
+    }
+  }
+  // Warm the cache so switching modes doesn't show an empty frame.
+  Object.values(S.modes).forEach((m) => (m.portraits || []).forEach((p) => { new Image().src = p.src; }));
+
   function renderAll() {
+    renderPortrait();
     renderText();
     renderMarquee();
     renderWork();
@@ -279,7 +302,8 @@
   function apply(next) {
     mode = next;
     root.dataset.mode = next;
-    try { localStorage.setItem('ia-mode', next); } catch (e) {}
+    // Keep ?mode= in the URL so the current view can be shared or refreshed.
+    // Nothing is stored between visits: a plain visit always opens as Engineer.
     const url = new URL(location.href);
     url.searchParams.set('mode', next);
     history.replaceState(null, '', url);
@@ -299,10 +323,12 @@
       return;
     }
     busy = true;
-    // Every switch returns to the top so the visitor sees the hero change
-    // (role, intro, colour). The story's "Enter" cards go to the work section instead.
-    const target = go ? 'work' : 'top';
-    const jump = go || scrollY > 4;
+    // In the hero the page stays put, so the visitor sees the photo and role change.
+    // Further down, the switch lands on the work section, which is what changed most.
+    // The story's "Enter" cards always go to the work section.
+    const target = 'work';
+    const hero = $('#top');
+    const jump = go || scrollY > (hero ? hero.offsetHeight * 0.6 : 400);
 
     if (reduceMotion.matches || !curtain.animate) {
       apply(next);

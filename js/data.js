@@ -2,10 +2,10 @@
    SITE CONTENT: edit this file to update the website.
    ---------------------------------------------------------------------
    Two modes: `engineer` (Ifana as an engineer) and `teacher`
-   (Ifana as a teacher). Share one directly with ?mode=engineer or
-   ?mode=teacher.
+   (Ifana as a teacher). The site always opens in engineer mode;
+   ?mode=teacher in a shared link opens teacher mode instead.
 
-   Photos (optional, currently off): add to any experience or project
+   Photos (optional): add to any experience or project
      photos: shots('nobu', ['Caption one', 'Caption two'])
    then put the images at assets/photos/nobu/01.jpg, 02.jpg ...
    A documentation gallery and lightbox appear automatically.
@@ -37,6 +37,11 @@ window.SITE = {
     engineer: {
       label: 'Engineer',
       title: 'The Engineer',
+      // Hero photos for this mode (4:5). More than one crossfades automatically.
+      portraits: [
+        { src: 'assets/img/engineer-1.jpg', alt: 'Ifana presenting at a laptop during a talk' },
+        { src: 'assets/img/engineer-2.jpg', alt: 'Ifana at the untukmu.ai launch event, The Future of Gifting' },
+      ],
       badge: 'Fullstack · frontend focused',
       text: {
         docTitle: 'Ifana Andriansyah · Fullstack Engineer',
@@ -109,6 +114,14 @@ window.SITE = {
             'Owned live projects in production, covering deployment, server maintenance and monitoring.',
           ],
           stack: ['Next.js', 'React', 'Vite', 'Astro', 'TypeScript', 'Tailwind CSS', 'wagmi', 'viem', 'ethers.js', 'WalletConnect', 'Vercel'],
+          photos: shots('foru', [
+            'Pairing with a teammate at the untukmu.ai office',
+            'Working through a build with the team',
+            'Team working session',
+            'Team session, The Chain Reaction',
+            'untukmu.ai launch event, The Future of Gifting',
+            'At the AI Blockchain Center Indonesia launch, 2025',
+          ]),
         },
         {
           id: 'tokocrypto',
@@ -127,6 +140,7 @@ window.SITE = {
             'Collaborated with product, design, backend and QA to ship features on schedule.',
           ],
           stack: ['React', 'Next.js', 'TypeScript', 'SCSS', 'Bootstrap', 'Material UI', 'Swagger'],
+          photos: shots('tokocrypto', ['With the frontend engineering team at the Tokocrypto office']),
         },
         {
           id: 'citiasia',
@@ -194,6 +208,10 @@ window.SITE = {
     teacher: {
       label: 'Teacher',
       title: 'The Teacher',
+      portraits: [
+        { src: 'assets/img/teacher-1.jpg', alt: 'Ifana with a Kodingnext coding class at GIS Kramatwatu, everyone giving a thumbs up' },
+        { src: 'assets/img/teacher-2.jpg', alt: 'Ifana with Kodingnext students in front of the whiteboard at GIS Kramatwatu' },
+      ],
       badge: 'Coding teacher · olympiad mentor',
       text: {
         docTitle: 'Ifana Andriansyah · Coding Teacher & Mentor',
@@ -223,7 +241,7 @@ window.SITE = {
         toolkit: 'What I teach',
         toolkitNote: 'Subjects and tools, from a first block of code to olympiad level.',
         highlights: 'Talks & highlights',
-        highlightsNote: 'Seminars, bootcamps, and where it all started.',
+        highlightsNote: 'Judging, seminars, bootcamps, and where it all started.',
       },
       cta: {
         title: 'Meet the teacher.',
@@ -247,8 +265,18 @@ window.SITE = {
             'Ran the coding extracurricular at GIS Kramatwatu, an international school, with project-based lessons matched to age and skill.',
             'Taught a data analysis bootcamp covering data cleaning, analysis and visualization with Python and Excel, through case studies in Google Colab.',
             'Spoke at two seminars, “AI for Teachers” and “Welcome to the AI Era!”, on practical ways to adopt AI.',
+            'Served as a judge for the International Environmental Coding Competition (IECC) 2026.',
           ],
           stack: ['Python', 'Roblox Studio (Lua)', 'Minecraft Education', 'Arduino', 'Scratch', 'Excel', 'Google Colab', 'Thunkable', 'MIT App Inventor'],
+          photos: shots('kodingnext', [
+            'Coding a maze in Minecraft Education with Python',
+            'Scripting a Roblox game in Lua',
+            'Students writing code side by side',
+            'Building a Python desktop app',
+            'A quick class selfie mid-lesson',
+            'The coding extracurricular at GIS Kramatwatu',
+            'With the GIS Kramatwatu class after a lesson',
+          ]),
         },
         {
           id: 'sman1',
@@ -264,6 +292,7 @@ window.SITE = {
             'Wrote and reviewed olympiad-style practice problems aligned with the OSN Informatics curriculum.',
           ],
           stack: ['C++', 'Algorithms', 'Data structures', 'Competitive programming'],
+          photos: shots('sman1', ['Working through problems with the olympiad team', 'Official attendance sheet listing me as the OSN Informatics trainer, July 2026']),
         },
         {
           id: 'smkbpi',
@@ -279,6 +308,10 @@ window.SITE = {
             'Prepared learning materials, live coding demos and practical assignments.',
           ],
           stack: ['HTML', 'CSS', 'JavaScript', 'Responsive design'],
+          photos: shots('smkbpi', [
+            'Teaching a web programming class at SMK BPI Bandung',
+            'With the class at SMK BPI Bandung',
+          ]),
         },
         {
           id: 'smpn40',
@@ -349,6 +382,7 @@ window.SITE = {
         { group: 'Pedagogy', items: ['Curriculum development', 'Project-based learning', 'Kurikulum Merdeka', 'Mentoring'] },
       ],
       highlights: [
+        { year: '2026', title: 'International Environmental Coding Competition (IECC)', detail: 'Competition judge, with Kodingnext', role: 'Judge' },
         { year: '2026', title: 'AI for Teachers', detail: 'Seminar', role: 'Speaker' },
         { year: '2026', title: 'Welcome to the AI Era!', detail: 'Seminar', role: 'Speaker' },
         { year: '2026', title: 'Data analysis bootcamp', detail: 'Python, Excel & Google Colab', role: 'Instructor' },

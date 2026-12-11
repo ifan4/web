@@ -360,7 +360,8 @@ html[data-mode='teacher'] .ms-indicator { transform: translateX(100%); }
   filter: grayscale(1) contrast(1.18) brightness(0.92);
   transition: opacity 1.2s var(--ease), filter 1.2s var(--ease), transform 1.6s var(--ease);
 }
-.portrait-frame img.ok { opacity: 1; transform: none; }
+.portrait-media { position: absolute; inset: 0; }
+.portrait-frame img.ok.on { opacity: 1; transform: none; }
 /* Film grain over the photo: makes a soft phone photo read as analog. */
 .portrait-grain {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -377,7 +378,7 @@ html[data-mode='teacher'] .ms-indicator { transform: translateX(100%); }
   content: ''; position: absolute; inset: auto 0 0; height: 40%; z-index: 2; pointer-events: none;
   background: linear-gradient(transparent, rgba(9, 9, 10, 0.7));
 }
-.portrait:hover img.ok { filter: grayscale(0) contrast(1.05) brightness(0.96); transform: scale(1.03); }
+.portrait:hover img.ok.on { filter: grayscale(0) contrast(1.05) brightness(0.96); transform: scale(1.03); }
 .portrait:hover .portrait-tint { opacity: 0; }
 
 .seal {

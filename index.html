@@ -9,7 +9,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Ifana Andriansyah · Engineer &amp; Teacher" />
   <meta property="og:description" content="Fullstack engineer (frontend focused) and coding teacher based in Banten, Indonesia." />
-  <meta property="og:image" content="assets/img/portrait.jpg" />
+  <meta property="og:image" content="assets/img/engineer-1.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2309090a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23d8b67c'%3EIA%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,9 +23,9 @@
       var d = document.documentElement;
       d.classList.add('js');
       try {
+        // Always opens as Engineer; a shared ?mode=teacher link opens Teacher.
         var p = new URLSearchParams(location.search).get('mode');
-        var s = localStorage.getItem('ia-mode');
-        d.dataset.mode = (p === 'teacher' || p === 'engineer') ? p : (s === 'teacher' ? 'teacher' : 'engineer');
+        d.dataset.mode = p === 'teacher' ? 'teacher' : 'engineer';
         if (sessionStorage.getItem('ia-seen')) d.classList.add('seen');
       } catch (e) {}
     })();
@@ -146,7 +146,7 @@
           <div class="portrait">
             <div class="portrait-frame">
               <span class="portrait-fallback" aria-hidden="true">IA</span>
-              <img src="assets/img/portrait.jpg" alt="Ifana Andriansyah presenting at a laptop during a talk" width="1040" height="1300" onload="this.classList.add('ok')" onerror="this.remove()" />
+              <div class="portrait-media" id="portrait-media"></div>
               <span class="portrait-tint" aria-hidden="true"></span>
               <span class="portrait-grain" aria-hidden="true"></span>
             </div>
