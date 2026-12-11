@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="engineer">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ifana Andriansyah · Engineer &amp; Teacher</title>
+  <meta name="description" content="Ifana Andriansyah, a fullstack engineer (frontend focused) building fintech, Web3 and AI products, and a coding teacher and olympiad informatics mentor based in Banten, Indonesia." />
+  <meta name="theme-color" content="#09090a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ifana Andriansyah · Engineer &amp; Teacher" />
+  <meta property="og:description" content="Fullstack engineer (frontend focused) and coding teacher based in Banten, Indonesia." />
+  <meta property="og:image" content="assets/img/portrait.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2309090a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23d8b67c'%3EIA%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Set the mode before first paint so there is no flash of the wrong theme. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var p = new URLSearchParams(location.search).get('mode');
+        var s = localStorage.getItem('ia-mode');
+        d.dataset.mode = (p === 'teacher' || p === 'engineer') ? p : (s === 'teacher' ? 'teacher' : 'engineer');
+        if (sessionStorage.getItem('ia-seen')) d.classList.add('seen');
+      } catch (e) {}
+    })();
+  </script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="follower" aria-hidden="true"></div>
+  <div class="sr-only" aria-live="polite" id="sr-live"></div>
+
+  <!-- Intro loader (first visit per session only) -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-mark">IA</span>
+      <span class="loader-line"><i></i></span>
+      <span class="loader-text">Engineer · Teacher</span>
+    </div>
+  </div>
+
+  <!-- Mode transition curtain -->
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-kicker">Meet Ifana</span>
+      <span class="curtain-label">The Engineer</span>
+    </div>
+  </div>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Ifana Andriansyah, back to top">
+        <span class="brand-mark">IA</span>
+        <span class="brand-text"><b>Ifana Andriansyah</b><small data-mode-text="navRole">Fullstack Engineer</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#story">Story</a>
+        <a href="#work" data-mode-text="navWork">Work</a>
+        <a href="#documents">Documents</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="mode-switch" role="group" aria-label="View Ifana as">
+        <span class="ms-indicator" aria-hidden="true"></span>
+        <button type="button" data-set-mode="engineer" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>Engineer
+        </button>
+        <button type="button" data-set-mode="teacher" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14 2 9.5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9.5V15"/></svg>Teacher
+        </button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu">
+    <nav aria-label="Mobile">
+      <a href="#story" style="--i:0">Story</a>
+      <a href="#work" style="--i:1" data-mode-text="navWork">Work</a>
+      <a href="#documents" style="--i:2">Documents</a>
+      <a href="#contact" style="--i:3">Contact</a>
+    </nav>
+    <p class="menu-foot">Tip: switch between Engineer and Teacher anytime from the bar at the bottom.</p>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="pulse"></span><span data-mode-text="status"></span></p>
+
+          <h1 class="hero-title" aria-label="Ifana Andriansyah">
+            <span class="line"><span class="word">Ifana</span></span>
+            <span class="line"><span class="word italic">Andriansyah</span></span>
+          </h1>
+
+          <p class="hero-role reveal" style="--d:.1s"><span class="dash"></span><span data-mode-text="role"></span></p>
+          <p class="hero-lede reveal" style="--d:.18s" data-mode-text="lede"></p>
+
+          <div class="lens reveal" style="--d:.26s">
+            <p class="lens-label">One person, two careers. <span>Who would you like to meet?</span><kbd class="kbd" title="Keyboard shortcut">M</kbd></p>
+            <div class="lens-options">
+              <button type="button" class="lens-card" data-set-mode="engineer" aria-pressed="true">
+                <span class="lc-top">
+                  <span class="lc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+                  <span class="lc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>
+                </span>
+                <span class="lc-kicker">Ifana as</span>
+                <span class="lc-title">The Engineer</span>
+                <span class="lc-sub">Builds web products · 4 roles</span>
+              </button>
+              <button type="button" class="lens-card" data-set-mode="teacher" aria-pressed="false">
+                <span class="lc-top">
+                  <span class="lc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14 2 9.5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9.5V15"/></svg></span>
+                  <span class="lc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>
+                </span>
+                <span class="lc-kicker">Ifana as</span>
+                <span class="lc-title">The Teacher</span>
+                <span class="lc-sub">Teaches coding &amp; olympiad · 5 roles</span>
+              </button>
+            </div>
+            <a class="explore magnetic" href="#work">
+              <span>Explore the <b data-mode-text="exploreWord">work</b></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" style="--d:.2s">
+          <div class="portrait">
+            <div class="portrait-frame">
+              <span class="portrait-fallback" aria-hidden="true">IA</span>
+              <img src="assets/img/portrait.jpg" alt="Ifana Andriansyah presenting at a laptop during a talk" width="1040" height="1300" onload="this.classList.add('ok')" onerror="this.remove()" />
+              <span class="portrait-tint" aria-hidden="true"></span>
+              <span class="portrait-grain" aria-hidden="true"></span>
+            </div>
+
+            <div class="seal" aria-hidden="true">
+              <svg class="seal-ring" viewBox="0 0 200 200">
+                <defs><path id="seal-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+                <text><textPath href="#seal-path" textLength="488">ENGINEER ✦ TEACHER ✦ ENGINEER ✦ TEACHER ✦</textPath></text>
+              </svg>
+              <span class="seal-icon seal-eng"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+              <span class="seal-icon seal-edu"><svg viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5L12 14 2 9.5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9.5V15"/></svg></span>
+            </div>
+
+            <div class="portrait-tag">
+              <span class="pulse"></span>
+              <span><small data-mode-text="tagTop"></small><b data-mode-text="tagMain"></b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="section story" id="story">
+      <div class="container">
+        <header class="sec-head">
+          <p class="sec-index reveal">01 · Origin</p>
+          <h2 class="sec-title reveal">It all started in a <em>warnet</em> behind the house.</h2>
+          <p class="sec-sub reveal">The short version of how I got here, and why there are two of me on this site.</p>
+        </header>
+
+        <div class="story-grid">
+          <aside class="story-rail" aria-hidden="true">
+            <span class="rail-num">01</span>
+            <span class="rail-era">Childhood</span>
+            <span class="rail-track"><i></i></span>
+            <span class="rail-total">05 chapters</span>
+          </aside>
+
+          <ol class="chapters">
+            <li class="chapter reveal" data-num="01" data-era="Childhood">
+              <p class="ch-meta"><span class="ch-num">01</span>Elementary school · Serang, Banten</p>
+              <h3>The warnet behind the house</h3>
+              <p>My parents ran a small internet café, a <em>warnet</em>, behind our house, and I was its operator. Keeping the machines running and every customer online was my first job in tech, long before I knew it was one.</p>
+            </li>
+
+            <li class="chapter reveal" data-num="02" data-era="High school">
+              <p class="ch-meta"><span class="ch-num">02</span>High school · SMAN 2 Kota Serang</p>
+              <h3>Olympiad, informatics</h3>
+              <p>In high school I competed in the <strong>Olimpiade Sains Nasional (OSN)</strong> for Informatics. Algorithms, C++, and the discipline of a problem that accepts only a correct answer. It rewired how I think.</p>
+            </li>
+
+            <li class="chapter reveal" data-num="03" data-era="University">
+              <p class="ch-meta"><span class="ch-num">03</span>2019 to 2023 · Universitas Pendidikan Indonesia</p>
+              <h3>Computer science, with a teacher’s training</h3>
+              <p>I studied <strong>Computer Science Education</strong> at UPI in Bandung and graduated with a 3.77 GPA. The degree taught me two crafts at once, how to build software and how to explain it, while the competitive programming community kept me sharp.</p>
+            </li>
+
+            <li class="chapter reveal" data-num="04" data-era="Industry">
+              <p class="ch-meta"><span class="ch-num">04</span>2021 to present</p>
+              <h3>Into the industry, early</h3>
+              <p>In my fifth semester I started interning as a fullstack engineer. By the sixth I was a frontend engineer at Tokocrypto. When Tokocrypto’s founder started an AI × blockchain company, I followed, and spent three years there before joining Nobu Bank’s project.</p>
+              <ol class="path">
+                <li><small>2021</small><b>Citiasia</b><span>Fullstack intern · semester 5</span></li>
+                <li><small>2022</small><b>Tokocrypto</b><span>Frontend engineer · semester 6</span></li>
+                <li><small>2023</small><b>Foru AI</b><span>a.k.a. untukmu.ai · 3 years</span></li>
+                <li class="now-step"><small>2026</small><b>Nobu Bank</b><span>Fullstack, frontend-focused</span></li>
+              </ol>
+            </li>
+
+            <li class="chapter chapter-fork reveal" data-num="05" data-era="Two paths">
+              <p class="ch-meta"><span class="ch-num">05</span>In parallel, since 2021</p>
+              <h3>And all along, I kept teaching.</h3>
+              <p>While building products, I went back to my old high school to coach its olympiad team, recorded tutorials on YouTube, built my own LMS, coached SMAN 1 Kota Serang, and taught at Kodingnext. Two careers grew side by side, so this site keeps them apart. Pick the one you came for.</p>
+              <div class="fork">
+                <button type="button" class="fork-card spot" data-set-mode="engineer" data-go style="--c:var(--eng)">
+                  <span class="fc-k">Path A</span>
+                  <span class="fc-title">The Engineer</span>
+                  <span class="fc-text">Fintech, Web3 &amp; AI products. Five years of production frontends.</span>
+                  <span class="fc-go">Enter <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </button>
+                <button type="button" class="fork-card spot" data-set-mode="teacher" data-go style="--c:var(--edu)">
+                  <span class="fc-k">Path B</span>
+                  <span class="fc-title">The Teacher</span>
+                  <span class="fc-text">Olympiad coaching, coding classes and AI-in-education talks.</span>
+                  <span class="fc-go">Enter <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </button>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK (rendered per mode from js/data.js) ============ -->
+    <section class="section work" id="work">
+      <div class="container" id="mode-root"></div>
+    </section>
+
+    <!-- ============ DOCUMENTS ============ -->
+    <section class="section docs" id="documents">
+      <div class="container">
+        <header class="sec-head">
+          <p class="sec-index reveal">03 · Documents</p>
+          <h2 class="sec-title reveal">The paperwork, <em>neatly filed.</em></h2>
+          <p class="sec-sub reveal">Preview in place or download. The one that matches your current lens comes first.</p>
+        </header>
+        <div class="doc-grid" id="doc-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <p class="sec-index reveal">04 · Contact</p>
+        <h2 class="contact-title reveal" data-mode-html="contactTitle"></h2>
+        <div class="contact-actions reveal">
+          <a class="btn btn-primary magnetic" id="mail-link" href="#">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me
+          </a>
+          <button type="button" class="btn btn-ghost" data-copy="email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy email
+          </button>        </div>
+        <dl class="contact-meta reveal">
+          <div><dt>Email</dt><dd id="meta-email"></dd></div>          <div><dt>Based in</dt><dd id="meta-loc"></dd></div>
+          <div><dt>Local time</dt><dd data-clock></dd></div>
+        </dl>
+        <ul class="socials reveal" id="socials"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-mark" aria-hidden="true">ifan<span>.</span></div>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Ifana Andriansyah. Hand-built with a very native stack and <span class="love" aria-label="love">❤️</span></p>
+      <p class="footer-right"><span data-clock></span> · Serang, ID <a href="#top" class="to-top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <!-- Mobile mode dock -->
+  <div class="dock">
+    <div class="mode-switch" role="group" aria-label="View Ifana as">
+      <span class="ms-indicator" aria-hidden="true"></span>
+      <button type="button" data-set-mode="engineer" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>Engineer
+      </button>
+      <button type="button" data-set-mode="teacher" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14 2 9.5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9.5V15"/></svg>Teacher
+      </button>
+    </div>
+  </div>
+
+  <!-- Photo lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo documentation">
+    <div class="lb-top">
+      <div><p class="lb-title"></p><p class="lb-count"></p></div>
+      <button type="button" class="icon-btn" data-close aria-label="Close gallery">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="icon-btn lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <figure class="lb-figure">
+        <div class="lb-media"></div>
+        <figcaption class="lb-cap"></figcaption>
+      </figure>
+      <button type="button" class="icon-btn lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="lb-thumbs"></div>
+  </dialog>
+
+  <!-- PDF viewer -->
+  <dialog class="viewer" id="viewer" aria-label="Document preview">
+    <div class="viewer-top">
+      <p class="viewer-title"></p>
+      <a class="btn btn-ghost btn-sm viewer-open" href="#" target="_blank" rel="noopener">Open in new tab</a>
+      <a class="btn btn-primary btn-sm viewer-dl" href="#" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download
+      </a>
+      <button type="button" class="icon-btn" data-close aria-label="Close preview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <iframe title="Document preview" src="about:blank"></iframe>
+  </dialog>
+
+  <div class="toast" role="status"></div>
+</body>
+</html>
