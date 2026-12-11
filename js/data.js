@@ -342,6 +342,12 @@ window.SITE = {
             'Created and discussed olympiad practice tests to prepare students for national competitions.',
           ],
           stack: ['C', 'C++', 'Algorithms', 'Problem solving'],
+          photos: shots('sman2', [
+            'Walking the olympiad team through a problem set',
+            'Checking answers with students during practice',
+            'Coding practice in the school computer lab',
+            'A quiet practice test session',
+          ]),
         },
       ],
       projects: [

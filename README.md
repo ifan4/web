@@ -23,7 +23,7 @@ Nothing is stored between visits. **M** toggles between modes. Each mode sets it
 Everything lives in `js/data.js`.
 
 ## Documentation photos
-In use: Foru AI, Tokocrypto, Kodingnext, SMAN 1 Kota Serang and SMK BPI Bandung (one folder each in `assets/photos/`).
+In use: Foru AI, Tokocrypto, Kodingnext, SMAN 1 Kota Serang, SMK BPI Bandung and SMAN 2 Kota Serang (one folder each in `assets/photos/`).
 Add `photos: shots('folder', ['Caption', ...])` to any experience or project,
 then put the images at `assets/photos/folder/01.jpg, 02.jpg ...`.
 A documentation gallery and full-screen lightbox show up automatically.
