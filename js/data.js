@@ -38,9 +38,12 @@ window.SITE = {
       label: 'Engineer',
       title: 'The Engineer',
       // Hero photos for this mode (4:5). More than one crossfades automatically.
+      // The browser cannot list a folder: a new photo in assets/img/ shows only once it is added here.
       portraits: [
         { src: 'assets/img/engineer-1.jpg', alt: 'Ifana presenting at a laptop during a talk' },
         { src: 'assets/img/engineer-2.jpg', alt: 'Ifana at the untukmu.ai launch event, The Future of Gifting' },
+        { src: 'assets/img/engineer-3.jpg', alt: 'Ifana at the AI Blockchain Center Indonesia launch, 2025' },
+        { src: 'assets/img/engineer-4.jpg', alt: 'Ifana pairing with a teammate on a laptop at the untukmu.ai office' },
       ],
       badge: 'Fullstack · frontend focused',
       text: {

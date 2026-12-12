@@ -88,7 +88,7 @@
           <span class="xp-toggle" aria-hidden="true"><i></i><i></i></span>
         </button>
       </h4>
-      <div class="xp-body" id="xp-${id}"${open ? '' : ' inert'}>
+      <div class="xp-body" id="xp-${id}"${open ? '' : ' inert'}> 
         <div class="xp-inner"><div class="xp-grid${solo ? ' solo' : ''}">
           <div class="xp-detail">
             ${x.alias ? `<p class="xp-alias">${esc(x.alias)}</p>` : ''}
@@ -262,25 +262,54 @@
     $$('[data-set-mode][aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setMode === mode)));
   }
 
-  /* Hero photo per mode. More than one photo crossfades every 5s. */
+  /* Hero photo per mode. More than one crossfades, with a counter and
+     progress bars that show how many there are and let the visitor jump. */
+  const SLIDE_MS = 2500;
   let slideTimer = 0;
-  function renderPortrait() {
+  let slideAt = 0;
+  function showSlide(n) {
     const box = $('#portrait-media');
-    if (!box) return;
+    const imgs = $$('img', box);
+    if (!imgs.length) return;
+    slideAt = (n + imgs.length) % imgs.length;
+    imgs.forEach((im, k) => im.classList.toggle('on', k === slideAt));
+    $$('.pd-bar', $('#portrait-dots')).forEach((b, k) => {
+      b.classList.remove('on');
+      if (k === slideAt) { void b.offsetWidth; b.classList.add('on'); } // restart the fill
+      b.classList.toggle('done', k < slideAt);
+      b.setAttribute('aria-current', String(k === slideAt));
+    });
+    const c = $('.pd-count', $('#portrait-dots'));
+    if (c) c.textContent = `${String(slideAt + 1).padStart(2, '0')} / ${String(imgs.length).padStart(2, '0')}`;
+  }
+  function startSlides() {
     clearInterval(slideTimer);
-    const list = S.modes[mode].portraits || [];
-    box.innerHTML = list.map((p, i) => `<img class="${i === 0 ? 'on' : ''}" src="${esc(p.src)}" alt="${esc(p.alt)}" width="1040" height="1300" ${i ? 'loading="lazy"' : ''} onload="this.classList.add('ok')" onerror="this.remove()" />`).join('');
-    if (list.length > 1 && !reduceMotion.matches) {
-      let i = 0;
-      slideTimer = setInterval(() => {
-        const imgs = $$('img', box);
-        if (imgs.length < 2) return clearInterval(slideTimer);
-        imgs[i % imgs.length].classList.remove('on');
-        i = (i + 1) % imgs.length;
-        imgs[i].classList.add('on');
-      }, 5000);
+    if ($$('img', $('#portrait-media')).length > 1 && !reduceMotion.matches) {
+      slideTimer = setInterval(() => showSlide(slideAt + 1), SLIDE_MS);
     }
   }
+  function renderPortrait() {
+    const box = $('#portrait-media');
+    const dots = $('#portrait-dots');
+    if (!box) return;
+    const list = S.modes[mode].portraits || [];
+    box.innerHTML = list.map((p, i) => `<img class="${i === 0 ? 'on' : ''}" src="${esc(p.src)}" alt="${esc(p.alt)}" width="1040" height="1300" onload="this.classList.add('ok')" onerror="this.remove()" />`).join('');
+    if (dots) {
+      dots.style.setProperty('--slide', `${SLIDE_MS}ms`);
+      dots.innerHTML = list.length > 1
+        ? `<span class="pd-count" aria-hidden="true"></span>` +
+          list.map((p, i) => `<button type="button" class="pd-bar" data-slide="${i}" aria-label="Show photo ${i + 1} of ${list.length}"><span></span></button>`).join('')
+        : '';
+    }
+    showSlide(0);
+    startSlides();
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target instanceof Element && e.target.closest('[data-slide]');
+    if (!b) return;
+    showSlide(Number(b.dataset.slide));
+    startSlides();
+  });
   // Warm the cache so switching modes doesn't show an empty frame.
   Object.values(S.modes).forEach((m) => (m.portraits || []).forEach((p) => { new Image().src = p.src; }));
 
@@ -308,6 +337,8 @@
     url.searchParams.set('mode', next);
     history.replaceState(null, '', url);
     renderAll();
+    const themeColor = $('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--bg').trim();
     $('#sr-live').textContent = `Now viewing Ifana as ${S.modes[next].title}`;
   }
 
@@ -323,16 +354,20 @@
       return;
     }
     busy = true;
-    // In the hero the page stays put, so the visitor sees the photo and role change.
-    // Further down, the switch lands on the work section, which is what changed most.
+    // Still above the work section ("02 · Ifana as ..."): back to the top, so the visitor sees
+    // the new photo and role. From the work section down: land on the work section.
     // The story's "Enter" cards always go to the work section.
-    const target = 'work';
-    const hero = $('#top');
-    const jump = go || scrollY > (hero ? hero.offsetHeight * 0.6 : 400);
+    const work = $('#work');
+    const navH = $('#nav').offsetHeight;
+    const target = go || (work && work.getBoundingClientRect().top <= navH + 1) ? 'work' : 'top';
+    const land = (behavior) => {
+      if (target === 'work') scrollToId('work', behavior);
+      else if (scrollY > 0) window.scrollTo({ top: 0, behavior });
+    };
 
     if (reduceMotion.matches || !curtain.animate) {
       apply(next);
-      if (jump) scrollToId(target, 'auto');
+      land('auto');
     } else {
       const easing = 'cubic-bezier(.76,0,.24,1)';
       curtain.dataset.mode = next;
@@ -340,7 +375,7 @@
       curtain.classList.add('show');
       await curtain.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }], { duration: 650, easing, fill: 'forwards' }).finished;
       apply(next);
-      if (jump) scrollToId(target, 'instant');
+      land('instant');
       await wait(280);
       await curtain.animate([{ clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 750, easing, fill: 'forwards' }).finished;
       curtain.getAnimations().forEach((a) => a.cancel());
