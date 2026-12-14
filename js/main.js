@@ -22,6 +22,7 @@
     expand: svg('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'),
     eye: svg('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'),
     download: svg('<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>'),
+    check: svg('<path d="m5 12.5 4.5 4.5L19 7"/>'),
   };
 
   let mode = root.dataset.mode === 'teacher' ? 'teacher' : 'engineer';
@@ -43,8 +44,8 @@
 
   const tags = (list = []) => `<div class="tags">${list.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`;
 
-  function subHead(title, note) {
-    return `<header class="sub-head reveal"><h3>${esc(title)}</h3><p>${esc(note)}</p></header>`;
+  function subHead(title, note, id = '') {
+    return `<header class="sub-head reveal"${id ? ` id="${id}"` : ''}><h3>${esc(title)}</h3><p>${esc(note)}</p></header>`;
   }
 
   function gallery(id, photos, alt) {
@@ -125,6 +126,54 @@
     </article>`;
   }
 
+  /* A small look at the other mode, with a way across. `go` names the section
+     to land on after the switch, so the visitor sees the same part in full. */
+  function peek(other, go, body, more) {
+    const O = S.modes[other];
+    return `<aside class="peek reveal" style="--c:var(--${other === 'engineer' ? 'eng' : 'edu'})" aria-label="A look at Ifana as ${esc(O.title)}">
+      <div class="peek-head">
+        <p class="peek-k">${ICON[other]}Meanwhile, as ${esc(O.title)}</p>
+        <button type="button" class="peek-cta" data-set-mode="${other}" data-go="${go}">Switch to ${esc(O.label)} mode ${ICON.arrow}</button>
+      </div>
+      <div class="peek-body" aria-hidden="true">
+        ${body}
+      </div>
+      <p class="peek-more">${more}</p>
+    </aside>`;
+  }
+
+  // A teaser: names are readable, the finer details are softly blurred.
+  function peekExperience(other) {
+    const list = S.modes[other].experiences;
+    const rows = list
+      .slice(0, 3)
+      .map(
+        (x, i) => `<li>
+          <span class="pk-org">${esc(x.org)}${x.current ? '<span class="now"><i></i>Now</span>' : ''}</span>
+          <span class="pk-role${i ? ' pk-blur' : ''}">${esc(x.role)}</span>
+          <span class="pk-period${i ? ' pk-blur' : ''}">${esc(x.period)}</span>
+        </li>`
+      )
+      .join('');
+    const n = list.length;
+    return peek(other, 'work-xp', `<ul class="peek-list">${rows}</ul>`,
+      `${n} ${other === 'teacher' ? 'teaching' : 'engineering'} roles, with photos and details, in ${esc(S.modes[other].label)} mode.`);
+  }
+
+  function peekToolkit(other) {
+    const groups = S.modes[other].toolkit.slice(0, 3);
+    const total = S.modes[other].toolkit.reduce((n, g) => n + g.items.length, 0);
+    const shown = groups
+      .map(
+        (g, i) => `<div class="pk-tk">
+          <h5>${esc(g.group)}</h5>
+          <ul${i ? ' class="pk-blur"' : ''}>${g.items.slice(0, 3).map((t) => `<li class="tag">${esc(t)}</li>`).join('')}</ul>
+        </div>`
+      )
+      .join('');
+    return peek(other, 'work-tk', `<div class="peek-tk">${shown}</div>`,
+      `${total} ${other === 'teacher' ? 'subjects and tools I teach' : 'tools I build with'}, in ${esc(S.modes[other].label)} mode.`);
+  }
   function renderWork() {
     galleries.clear();
     const M = S.modes[mode];
@@ -155,13 +204,14 @@
           .join('')}
       </div>
 
-      ${subHead(L.experience, L.experienceNote)}
+      ${subHead(L.experience, L.experienceNote, 'work-xp')}
       <div class="ledger">${M.experiences.map(experience).join('')}</div>
+      ${peekExperience(other)}
 
       ${subHead(L.projects, L.projectsNote)}
       <div class="cards">${M.projects.map(project).join('')}</div>
 
-      ${subHead(L.toolkit, L.toolkitNote)}
+      ${subHead(L.toolkit, L.toolkitNote, 'work-tk')}
       <div class="toolkit">
         ${M.toolkit
           .map(
@@ -172,6 +222,7 @@
           )
           .join('')}
       </div>
+      ${peekToolkit(other)}
 
       ${subHead(L.highlights, L.highlightsNote)}
       <ul class="hl-list">
@@ -260,6 +311,18 @@
 
   function syncPressed() {
     $$('[data-set-mode][aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setMode === mode)));
+    // Story fork: the path already open is marked as "You're here" and can't be entered again.
+    $$('.fork-card').forEach((b) => {
+      const here = b.dataset.setMode === mode;
+      b.classList.toggle('is-here', here);
+      b.setAttribute('aria-disabled', String(here));
+      if (here) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+      const go = $('.fc-go', b);
+      go.innerHTML = here
+        ? `${ICON.check}You’re viewing this path`
+        : `Switch to this path ${ICON.arrow}`;
+    });
   }
 
   /* Hero photo per mode. More than one crossfades, with a counter and
@@ -293,7 +356,7 @@
     const dots = $('#portrait-dots');
     if (!box) return;
     const list = S.modes[mode].portraits || [];
-    box.innerHTML = list.map((p, i) => `<img class="${i === 0 ? 'on' : ''}" src="${esc(p.src)}" alt="${esc(p.alt)}" width="1040" height="1300" onload="this.classList.add('ok')" onerror="this.remove()" />`).join('');
+    box.innerHTML = list.map((p, i) => `<img class="${i === 0 ? 'on' : ''}" src="${esc(p.src)}" alt="${esc(p.alt)}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ''} width="1040" height="1300" onload="this.classList.add('ok')" onerror="this.remove()" />`).join('');
     if (dots) {
       dots.style.setProperty('--slide', `${SLIDE_MS}ms`);
       dots.innerHTML = list.length > 1
@@ -342,26 +405,23 @@
     $('#sr-live').textContent = `Now viewing Ifana as ${S.modes[next].title}`;
   }
 
-  function scrollToId(id, behavior = 'smooth') {
+  function scrollToId(id, behavior = 'smooth', offset = 0) {
     const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior });
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - offset, behavior });
   }
 
   async function setMode(next, { go = false } = {}) {
     if (!S.modes[next] || busy) return;
-    if (next === mode) {
-      if (go) scrollToId('work');
-      return;
-    }
+    if (next === mode) return;
     busy = true;
     // Still above the work section ("02 · Ifana as ..."): back to the top, so the visitor sees
     // the new photo and role. From the work section down: land on the work section.
     // The story's "Enter" cards always go to the work section.
     const work = $('#work');
     const navH = $('#nav').offsetHeight;
-    const target = go || (work && work.getBoundingClientRect().top <= navH + 1) ? 'work' : 'top';
+    const target = typeof go === 'string' ? go : go || (work && work.getBoundingClientRect().top <= navH + 1) ? 'work' : 'top';
     const land = (behavior) => {
-      if (target === 'work') scrollToId('work', behavior);
+      if (target !== 'top') scrollToId(target, behavior, target === 'work' ? 0 : navH + 24);
       else if (scrollY > 0) window.scrollTo({ top: 0, behavior });
     };
 
@@ -559,8 +619,10 @@
     const t = e.target.closest('[data-set-mode],[data-gallery],[data-doc],[data-copy],[data-lb],[data-close],.xp-head');
     if (!t) return;
     if (t.matches('[data-set-mode]')) {
+      if (t.getAttribute('aria-disabled') === 'true') return;
       closeMenu();
-      setMode(t.dataset.setMode, { go: t.hasAttribute('data-go') });
+      const go = t.dataset.go;
+      setMode(t.dataset.setMode, { go: go ? go : t.hasAttribute('data-go') });
     } else if (t.matches('.xp-head')) toggleXp(t);
     else if (t.matches('[data-gallery]')) openGallery(t.dataset.gallery, +t.dataset.index || 0);
     else if (t.matches('[data-lb]')) showPhoto(+t.dataset.lb);

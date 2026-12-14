@@ -42,7 +42,7 @@ window.SITE = {
       portraits: [
         { src: 'assets/img/engineer-1.jpg', alt: 'Ifana presenting at a laptop during a talk' },
         { src: 'assets/img/engineer-2.jpg', alt: 'Ifana at the untukmu.ai launch event, The Future of Gifting' },
-        { src: 'assets/img/engineer-3.jpg', alt: 'Ifana at the AI Blockchain Center Indonesia launch, 2025' },
+        { src: 'assets/img/engineer-3.jpg', pos: '50% 60%', alt: 'Ifana at the AI Blockchain Center Indonesia launch, 2025' },
         { src: 'assets/img/engineer-4.jpg', alt: 'Ifana pairing with a teammate on a laptop at the untukmu.ai office' },
       ],
       badge: 'Fullstack · frontend focused',
@@ -213,7 +213,8 @@ window.SITE = {
       title: 'The Teacher',
       portraits: [
         { src: 'assets/img/teacher-1.jpg', alt: 'Ifana with a Kodingnext coding class at GIS Kramatwatu, everyone giving a thumbs up' },
-        { src: 'assets/img/teacher-2.jpg', alt: 'Ifana with Kodingnext students in front of the whiteboard at GIS Kramatwatu' },
+        { src: 'assets/img/teacher-2.jpg', pos: '100% 50%', alt: 'Ifana with Kodingnext students in front of the whiteboard at GIS Kramatwatu' },
+        { src: 'assets/img/teacher-3.jpg', pos: '64% 50%', alt: 'Ifana with arms wide open and a group of GIS Kramatwatu students giving thumbs up, November 2026' },
       ],
       badge: 'Coding teacher · olympiad mentor',
       text: {
